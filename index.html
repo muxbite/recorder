@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="description" content="Muxbite Recorder: a free, private screen recorder that runs entirely in your browser. No install, no sign-up, no uploads.">
+<meta name="description" content="Muxbite Recorder: a free, private screen recorder that runs entirely in your browser.">
 <meta name="theme-color" content="#ffffff">
 <title>Muxbite Recorder · Free browser screen recorder</title>
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -13,138 +13,160 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
-<script>try{var t=localStorage.getItem('mb-theme');if(t==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
+<script>try{if(localStorage.getItem('mb-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 </head>
 <body>
-<nav class="nav" aria-label="Main">
-  <div class="wrap nav-in">
-    <a class="wm" href="#top">Muxbite<span>Recorder</span></a>
-    <div class="navlinks">
-      <a href="#templates">Templates</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
-    </div>
-    <div class="nav-r">
-      <button class="icon" id="themeBtn" aria-label="Switch theme" title="Switch theme">◐</button>
-      <a class="btn primary sm" href="#recorder">Start recording</a>
-    </div>
-  </div>
-</nav>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+<symbol id="i-record" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+<symbol id="i-square" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+<symbol id="i-max" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .7-1.5l7-6a2 2 0 0 1 2.6 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8L21.5 18.5l-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z"/></symbol>
+<symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+<symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+<symbol id="i-yt" viewBox="0 0 24 24"><path d="M2.5 17a24 24 0 0 1 0-10 2 2 0 0 1 1.4-1.4 50 50 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24 24 0 0 1 0 10 2 2 0 0 1-1.4 1.4 50 50 0 0 1-16.2 0A2 2 0 0 1 2.5 17zM10 15l5-3-5-3z"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 14 8-14 8z"/></symbol>
+<symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/><circle cx="9" cy="7" r="4"/></symbol>
+<symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h8l-1 8 10-12h-8z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+</defs></svg>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Free browser screen recorder</p>
-    <h1>Record your screen.<br>No install. No upload.</h1>
-    <p class="lead">Capture any screen, window or tab with system sound and microphone. Everything runs on your device, and your video never leaves it.</p>
-    <div class="cta">
-      <a class="btn primary lg" href="#recorder">Start recording</a>
-      <a class="btn outline lg" href="#templates">Browse templates</a>
-    </div>
-    <ul class="badges"><li>No sign-up</li><li>No watermark</li><li>100% on-device</li><li>Free</li></ul>
+<header class="top">
+  <div class="top-l">
+    <button class="ib" id="menuBtn" aria-label="Menu"><svg class="i"><use href="#i-menu"/></svg></button>
+    <a class="wm" href="#recorder" aria-label="Muxbite home">Muxbite</a>
+  </div>
+  <label class="search"><svg class="i"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="Search templates" aria-label="Search templates" autocomplete="off"></label>
+  <div class="top-r">
+    <button class="ib" id="themeBtn" aria-label="Switch theme"><svg class="i"><use href="#i-moon"/></svg></button>
+    <a class="pill rec" href="#recorder"><svg class="i"><use href="#i-record"/></svg><span>Record</span></a>
   </div>
 </header>
 
-<main>
-<section class="wrap studio" id="recorder" aria-label="Recorder">
-  <div class="win">
-    <div class="win-bar"><i></i><i></i><i></i><span class="win-t">Muxbite Recorder</span><span class="win-s" id="winState">Ready</span></div>
-    <div class="win-body">
-      <div class="chips" id="tplChips" aria-label="Templates"></div>
+<aside class="side" id="sidebar" aria-label="Navigation">
+  <nav>
+    <a href="#recorder" data-s="recorder" class="on"><svg class="i"><use href="#i-home"/></svg><span>Recorder</span></a>
+    <a href="#templates" data-s="templates"><svg class="i"><use href="#i-grid"/></svg><span>Templates</span></a>
+    <a href="#features" data-s="features"><svg class="i"><use href="#i-spark"/></svg><span>Features</span></a>
+    <a href="#how" data-s="how"><svg class="i"><use href="#i-route"/></svg><span>How it works</span></a>
+    <a href="#faq" data-s="faq"><svg class="i"><use href="#i-help"/></svg><span>FAQ</span></a>
+    <hr>
+    <a class="ext" href="https://muxbite.com" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg><span>muxbite.com</span></a>
+    <a class="ext" href="https://youtube.com/@muxbite" target="_blank" rel="noopener"><svg class="i"><use href="#i-yt"/></svg><span>YouTube</span></a>
+    <a class="ext" href="https://github.com/muxbite/recorder" target="_blank" rel="noopener"><svg class="i"><use href="#i-ext"/></svg><span>GitHub</span></a>
+  </nav>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<main class="main">
+  <div class="chips" id="tplChips" aria-label="Templates"></div>
+
+  <section class="watch" id="recorder">
+    <div class="watch-main">
       <div class="stage" id="stage">
         <video id="preview" playsinline muted></video>
-        <div class="empty" id="empty"><p class="empty-t">No recording yet</p><p>Press <b>Start recording</b>, then pick a screen, window or tab.</p></div>
+        <div class="empty" id="empty"><p class="empty-t">Ready when you are</p><p>Press <b>Start recording</b>, then pick a screen, window or tab.</p></div>
         <div class="count" id="count" aria-live="assertive"></div>
         <div class="hud" id="hud"><span class="dot"></span><span id="clock">00:00</span><span class="size" id="size"></span></div>
-        <button class="fs" id="fs" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+        <button class="fs" id="fs" title="Fullscreen" aria-label="Toggle fullscreen"><svg class="i"><use href="#i-max"/></svg></button>
       </div>
       <p class="support" id="support" hidden>Screen recording isn’t available on this device or browser. Open this page in desktop Chrome, Edge, Firefox or Safari.</p>
-      <div class="controls">
-        <button class="btn primary" id="btnStart">Start recording</button>
-        <button class="btn gold" id="btnPause" disabled>Pause</button>
-        <button class="btn dark" id="btnStop" disabled>Stop</button>
+
+      <div class="titlebar">
+        <div><h1>Screen Recorder</h1><p class="meta">Free, private, and runs entirely on your device.</p></div>
+        <span class="status" id="winState">Ready</span>
+      </div>
+
+      <div class="actions">
+        <button class="pill green" id="btnStart"><svg class="i"><use href="#i-record"/></svg><span>Start recording</span></button>
+        <button class="pill" id="btnPause" disabled><svg class="i"><use href="#i-pause"/></svg><span id="pauseLbl">Pause</span></button>
+        <button class="pill dark" id="btnStop" disabled><svg class="i"><use href="#i-square"/></svg><span>Stop</span></button>
         <span class="grow"></span>
-        <button class="btn blue" id="btnDownload" disabled>Download</button>
-        <button class="btn outline" id="btnDiscard" disabled>Discard</button>
+        <button class="pill blue" id="btnDownload" disabled><svg class="i"><use href="#i-download"/></svg><span>Download</span></button>
+        <button class="pill" id="btnDiscard" disabled><svg class="i"><use href="#i-trash"/></svg><span>Discard</span></button>
       </div>
-      <div class="options">
-        <label class="chk"><input type="checkbox" id="optSystem" checked> System / tab audio</label>
-        <label class="chk"><input type="checkbox" id="optMic"> Microphone</label>
-        <label class="sel">Quality
-          <select id="optQuality"><option value="8000000">High · 8 Mbps</option><option value="4000000" selected>Balanced · 4 Mbps</option><option value="1500000">Small · 1.5 Mbps</option></select>
-        </label>
-        <label class="sel">FPS
-          <select id="optFps"><option>60</option><option selected>30</option><option>15</option></select>
-        </label>
-        <label class="sel">Countdown
-          <select id="optCount"><option value="0">Off</option><option value="3" selected>3 s</option><option value="5">5 s</option></select>
-        </label>
+
+      <div class="desc">
+        <h2 class="desc-h">Recording options</h2>
+        <div class="options">
+          <label class="chk"><input type="checkbox" id="optSystem" checked> System / tab audio</label>
+          <label class="chk"><input type="checkbox" id="optMic"> Microphone</label>
+          <label class="sel">Quality
+            <select id="optQuality"><option value="8000000">High · 8 Mbps</option><option value="4000000" selected>Balanced · 4 Mbps</option><option value="1500000">Small · 1.5 Mbps</option></select>
+          </label>
+          <label class="sel">FPS <select id="optFps"><option>60</option><option selected>30</option><option>15</option></select></label>
+          <label class="sel">Countdown <select id="optCount"><option value="0">Off</option><option value="3" selected>3 s</option><option value="5">5 s</option></select></label>
+        </div>
+        <p class="keys"><kbd>Alt</kbd>+<kbd>R</kbd> start / stop &nbsp; <kbd>Alt</kbd>+<kbd>P</kbd> pause / resume</p>
+        <p class="msg" id="msg" role="status"></p>
       </div>
-      <p class="keys"><kbd>Alt</kbd>+<kbd>R</kbd> start / stop &nbsp; <kbd>Alt</kbd>+<kbd>P</kbd> pause / resume</p>
-      <p class="msg" id="msg" role="status"></p>
     </div>
-  </div>
-</section>
 
-<section class="sec" id="templates">
-  <div class="wrap">
-    <p class="eyebrow">Templates</p>
-    <h2>Start from a preset</h2>
-    <p class="sub">One click sets quality, frame rate, audio and countdown for the job at hand.</p>
-    <div class="grid tpl" id="tplGrid"></div>
-  </div>
-</section>
+    <aside class="watch-side" id="templates">
+      <h2 class="side-h">Templates</h2>
+      <div class="tpl" id="tplGrid"></div>
+      <p class="none" id="noMatch" hidden>No templates match your search.</p>
+    </aside>
+  </section>
 
-<section class="sec alt" id="features">
-  <div class="wrap">
-    <p class="eyebrow">Features</p>
-    <h2>Everything you need, nothing you don’t</h2>
-    <div class="grid feat">
-      <article><span class="ic g">🔒</span><h3>Private by design</h3><p>Recording happens in your browser. Nothing is uploaded, tracked or stored on a server.</p></article>
-      <article><span class="ic b">▣</span><h3>Screen, window or tab</h3><p>Capture exactly what you want, from a single tab to your whole display.</p></article>
-      <article><span class="ic a">♪</span><h3>Mixed audio</h3><p>Record system or tab sound, your microphone, or both blended into one track.</p></article>
-      <article><span class="ic g">❚❚</span><h3>Pause and resume</h3><p>Skip the boring parts. The timer and file stay in sync.</p></article>
-      <article><span class="ic b">⌨</span><h3>Keyboard shortcuts</h3><p>Start, stop and pause without leaving your game or slide deck.</p></article>
-      <article><span class="ic a">⬇</span><h3>Instant download</h3><p>Save as WebM or MP4 (browser dependent) the moment you stop.</p></article>
+  <section class="sec" id="features">
+    <h2>Features</h2>
+    <div class="cards">
+      <article><span class="ic g"><svg class="i"><use href="#i-lock"/></svg></span><h3>Private by design</h3><p>Recording happens in your browser. Nothing is uploaded, tracked or stored on a server.</p></article>
+      <article><span class="ic b"><svg class="i"><use href="#i-monitor"/></svg></span><h3>Screen, window or tab</h3><p>Capture exactly what you want, from one tab to your whole display.</p></article>
+      <article><span class="ic a"><svg class="i"><use href="#i-mic"/></svg></span><h3>Mixed audio</h3><p>System or tab sound, your microphone, or both blended into one track.</p></article>
+      <article><span class="ic g"><svg class="i"><use href="#i-pause"/></svg></span><h3>Pause and resume</h3><p>Skip the boring parts. The timer and file stay in sync.</p></article>
+      <article><span class="ic b"><svg class="i"><use href="#i-key"/></svg></span><h3>Keyboard shortcuts</h3><p>Start, stop and pause without leaving your game or slides.</p></article>
+      <article><span class="ic a"><svg class="i"><use href="#i-download"/></svg></span><h3>Instant download</h3><p>Save as WebM or MP4 (browser dependent) the moment you stop.</p></article>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="sec" id="how">
-  <div class="wrap">
-    <p class="eyebrow">How it works</p>
-    <h2>Three steps. Under ten seconds.</h2>
-    <ol class="grid steps">
-      <li><b>1</b><h3>Pick a template</h3><p>Choose a preset or tune quality, FPS and audio yourself.</p></li>
+  <section class="sec" id="how">
+    <h2>How it works</h2>
+    <ol class="cards steps">
+      <li><b>1</b><h3>Pick a template</h3><p>Choose a preset, or tune quality, FPS and audio yourself.</p></li>
       <li><b>2</b><h3>Choose what to share</h3><p>Your browser asks which screen, window or tab to record.</p></li>
       <li><b>3</b><h3>Stop and download</h3><p>Preview the clip, then save it to your device.</p></li>
     </ol>
-  </div>
-</section>
+  </section>
 
-<section class="sec alt" id="faq">
-  <div class="wrap narrow">
-    <p class="eyebrow">FAQ</p>
-    <h2>Questions, answered</h2>
+  <section class="sec faq" id="faq">
+    <h2>FAQ</h2>
     <details><summary>Where is my recording stored?</summary><p>Only in your browser’s memory until you download it. Nothing is sent to Muxbite or anyone else. Download before closing the tab, or it is gone.</p></details>
     <details><summary>Which browsers work?</summary><p>Desktop Chrome, Edge, Firefox and Safari. Phones and tablets generally don’t allow web pages to record the screen.</p></details>
     <details><summary>Why is there no system audio?</summary><p>Tick “Share audio” in the browser picker. Chrome and Edge share tab audio on every OS, and full system audio on Windows only.</p></details>
-    <details><summary>What file format do I get?</summary><p>WebM in most browsers, MP4 where the browser supports it. Both play in VLC, Chrome and most editors.</p></details>
+    <details><summary>What file format do I get?</summary><p>WebM in most browsers, MP4 where supported. Both play in VLC, Chrome and most editors.</p></details>
     <details><summary>Is there a time limit or watermark?</summary><p>No. The practical limit is your device’s memory, so use the Small preset for very long sessions.</p></details>
-  </div>
-</section>
+  </section>
+
+  <footer class="foot">
+    <span class="wm">Muxbite</span>
+    <span class="muted">© <span id="yr">2026</span> Muxbite. Made for creators.</span>
+    <span class="links"><a href="https://muxbite.com">muxbite.com</a><a href="https://youtube.com/@muxbite">YouTube</a><a href="https://github.com/muxbite/recorder">GitHub</a></span>
+  </footer>
 </main>
 
-<footer class="foot">
-  <div class="wrap foot-in">
-    <span class="wm">Muxbite<span>Recorder</span></span>
-    <span class="muted">© <span id="yr">2026</span> Muxbite. Built for creators.</span>
-    <span class="links"><a href="https://muxbite.com">muxbite.com</a><a href="https://github.com/muxbite/recorder">GitHub</a></span>
-  </div>
-</footer>
-
 <nav class="tabbar" aria-label="Quick navigation">
-  <a href="#recorder"><b>●</b>Record</a>
-  <a href="#templates"><b>▦</b>Templates</a>
-  <a href="#features"><b>✦</b>Features</a>
-  <a href="#faq"><b>?</b>FAQ</a>
+  <a href="#recorder" data-s="recorder"><svg class="i"><use href="#i-home"/></svg>Recorder</a>
+  <a href="#templates" data-s="templates"><svg class="i"><use href="#i-grid"/></svg>Templates</a>
+  <a href="#recorder" class="mid" aria-label="Record"><svg class="i"><use href="#i-record"/></svg></a>
+  <a href="#features" data-s="features"><svg class="i"><use href="#i-spark"/></svg>Features</a>
+  <a href="#faq" data-s="faq"><svg class="i"><use href="#i-help"/></svg>FAQ</a>
 </nav>
 
 <script src="js/utils.js"></script>
