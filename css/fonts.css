@@ -1,0 +1,11 @@
+/* Official Muxbite fonts. System fallbacks keep it working offline. */
+@font-face{
+  font-family:'Magento';
+  src:url('https://raw.githubusercontent.com/heysanzu/sanzu/main/fonts/magento.ttf') format('truetype');
+  font-display:swap;
+}
+@font-face{
+  font-family:'Product Sans';
+  src:url('https://raw.githubusercontent.com/heysanzu/sanzu/main/fonts/product_sans_regular.ttf') format('truetype');
+  font-display:swap;
+}

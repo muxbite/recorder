@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#000000">
+<title>Muxbite Recorder</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <h1 class="brand">MUXBITE</h1>
+    <p class="tag">Screen Recorder · runs in your browser, nothing is uploaded</p>
+  </header>
+
+  <main class="app">
+    <section class="stage" id="stage" aria-label="Preview">
+      <video id="preview" playsinline muted></video>
+      <div class="empty" id="empty">
+        <p class="empty-title">No recording yet</p>
+        <p>Press <b>Start recording</b>, then pick a screen, window or tab.</p>
+      </div>
+      <div class="hud" id="hud" aria-live="off">
+        <span class="dot"></span>
+        <span id="clock">00:00</span>
+        <span class="size" id="size"></span>
+      </div>
+      <button class="fs" id="fs" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
+    </section>
+
+    <section class="controls" aria-label="Controls">
+      <button class="btn start" id="btnStart">Start recording</button>
+      <button class="btn pause" id="btnPause" disabled>Pause</button>
+      <button class="btn stop" id="btnStop" disabled>Stop</button>
+      <span class="grow"></span>
+      <button class="btn dl" id="btnDownload" disabled>Download</button>
+      <button class="btn ghost" id="btnDiscard" disabled>Discard</button>
+    </section>
+
+    <section class="options" aria-label="Options">
+      <label class="chk"><input type="checkbox" id="optSystem" checked> System / tab audio</label>
+      <label class="chk"><input type="checkbox" id="optMic"> Microphone</label>
+      <label class="sel">Quality
+        <select id="optQuality">
+          <option value="8000000">High · 8 Mbps</option>
+          <option value="4000000" selected>Balanced · 4 Mbps</option>
+          <option value="1500000">Small file · 1.5 Mbps</option>
+        </select>
+      </label>
+      <label class="sel">FPS
+        <select id="optFps"><option>60</option><option selected>30</option><option>15</option></select>
+      </label>
+    </section>
+
+    <p class="keys"><kbd>Alt</kbd>+<kbd>R</kbd> start / stop &nbsp; <kbd>Alt</kbd>+<kbd>P</kbd> pause / resume</p>
+    <p class="msg" id="msg" role="status"></p>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/recorder.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
