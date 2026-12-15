@@ -15,7 +15,7 @@
 
     bytes() { return this.chunks.reduce((a, c) => a + c.size, 0); }
 
-    async start({ fps, system, mic, bitrate }) {
+    async start({ fps, system, mic, bitrate, beforeStart }) {
       this.display = await navigator.mediaDevices.getDisplayMedia({
         video: { frameRate: fps },
         audio: system
@@ -40,6 +40,14 @@
         sources.forEach(s =>
           this.ctx.createMediaStreamSource(new MediaStream(s.getAudioTracks())).connect(dest));
         tracks.push(...dest.stream.getAudioTracks());
+      }
+
+      if (beforeStart) {
+        await beforeStart(new MediaStream(this.display.getVideoTracks()));
+        if (this.display.getVideoTracks()[0].readyState === 'ended') {
+          this._release();
+          throw new Error('Screen sharing ended before recording started.');
+        }
       }
 
       this.revoke();
@@ -91,6 +99,8 @@
       this.url = URL.createObjectURL(this.blob);
       this.ev.onFinish && this.ev.onFinish({ url: this.url, blob: this.blob, duration: this.acc });
     }
+
+    cancel() { this._release(); }
 
     revoke() { if (this.url) { URL.revokeObjectURL(this.url); this.url = null; } }
 

@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#000000">
-<title>Muxbite Recorder</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="Muxbite Recorder: a free, private screen recorder that runs entirely in your browser. No install, no sign-up, no uploads.">
+<meta name="theme-color" content="#ffffff">
+<title>Muxbite Recorder · Free browser screen recorder</title>
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
@@ -12,61 +13,143 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/style.css">
+<script>try{var t=localStorage.getItem('mb-theme');if(t==='dark'){document.documentElement.dataset.theme='dark'}}catch(e){}</script>
 </head>
 <body>
-  <header class="top">
-    <div class="brandrow">
-      <img class="logo" src="assets/logo.png" alt="Muxbite logo" width="64" height="64">
-      <h1 class="brand">Muxbite</h1>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="wm" href="#top">Muxbite<span>Recorder</span></a>
+    <div class="navlinks">
+      <a href="#templates">Templates</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a>
     </div>
-    <p class="tag">Screen Recorder · runs in your browser, nothing is uploaded</p>
-  </header>
+    <div class="nav-r">
+      <button class="icon" id="themeBtn" aria-label="Switch theme" title="Switch theme">◐</button>
+      <a class="btn primary sm" href="#recorder">Start recording</a>
+    </div>
+  </div>
+</nav>
 
-  <main class="app">
-    <section class="stage" id="stage" aria-label="Preview">
-      <video id="preview" playsinline muted></video>
-      <div class="empty" id="empty">
-        <p class="empty-title">No recording yet</p>
-        <p>Press <b>Start recording</b>, then pick a screen, window or tab.</p>
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Free browser screen recorder</p>
+    <h1>Record your screen.<br>No install. No upload.</h1>
+    <p class="lead">Capture any screen, window or tab with system sound and microphone. Everything runs on your device, and your video never leaves it.</p>
+    <div class="cta">
+      <a class="btn primary lg" href="#recorder">Start recording</a>
+      <a class="btn outline lg" href="#templates">Browse templates</a>
+    </div>
+    <ul class="badges"><li>No sign-up</li><li>No watermark</li><li>100% on-device</li><li>Free</li></ul>
+  </div>
+</header>
+
+<main>
+<section class="wrap studio" id="recorder" aria-label="Recorder">
+  <div class="win">
+    <div class="win-bar"><i></i><i></i><i></i><span class="win-t">Muxbite Recorder</span><span class="win-s" id="winState">Ready</span></div>
+    <div class="win-body">
+      <div class="chips" id="tplChips" aria-label="Templates"></div>
+      <div class="stage" id="stage">
+        <video id="preview" playsinline muted></video>
+        <div class="empty" id="empty"><p class="empty-t">No recording yet</p><p>Press <b>Start recording</b>, then pick a screen, window or tab.</p></div>
+        <div class="count" id="count" aria-live="assertive"></div>
+        <div class="hud" id="hud"><span class="dot"></span><span id="clock">00:00</span><span class="size" id="size"></span></div>
+        <button class="fs" id="fs" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
       </div>
-      <div class="hud" id="hud" aria-live="off">
-        <span class="dot"></span>
-        <span id="clock">00:00</span>
-        <span class="size" id="size"></span>
+      <p class="support" id="support" hidden>Screen recording isn’t available on this device or browser. Open this page in desktop Chrome, Edge, Firefox or Safari.</p>
+      <div class="controls">
+        <button class="btn primary" id="btnStart">Start recording</button>
+        <button class="btn gold" id="btnPause" disabled>Pause</button>
+        <button class="btn dark" id="btnStop" disabled>Stop</button>
+        <span class="grow"></span>
+        <button class="btn blue" id="btnDownload" disabled>Download</button>
+        <button class="btn outline" id="btnDiscard" disabled>Discard</button>
       </div>
-      <button class="fs" id="fs" title="Fullscreen" aria-label="Toggle fullscreen">⛶</button>
-    </section>
+      <div class="options">
+        <label class="chk"><input type="checkbox" id="optSystem" checked> System / tab audio</label>
+        <label class="chk"><input type="checkbox" id="optMic"> Microphone</label>
+        <label class="sel">Quality
+          <select id="optQuality"><option value="8000000">High · 8 Mbps</option><option value="4000000" selected>Balanced · 4 Mbps</option><option value="1500000">Small · 1.5 Mbps</option></select>
+        </label>
+        <label class="sel">FPS
+          <select id="optFps"><option>60</option><option selected>30</option><option>15</option></select>
+        </label>
+        <label class="sel">Countdown
+          <select id="optCount"><option value="0">Off</option><option value="3" selected>3 s</option><option value="5">5 s</option></select>
+        </label>
+      </div>
+      <p class="keys"><kbd>Alt</kbd>+<kbd>R</kbd> start / stop &nbsp; <kbd>Alt</kbd>+<kbd>P</kbd> pause / resume</p>
+      <p class="msg" id="msg" role="status"></p>
+    </div>
+  </div>
+</section>
 
-    <section class="controls" aria-label="Controls">
-      <button class="btn start" id="btnStart">Start recording</button>
-      <button class="btn pause" id="btnPause" disabled>Pause</button>
-      <button class="btn stop" id="btnStop" disabled>Stop</button>
-      <span class="grow"></span>
-      <button class="btn dl" id="btnDownload" disabled>Download</button>
-      <button class="btn ghost" id="btnDiscard" disabled>Discard</button>
-    </section>
+<section class="sec" id="templates">
+  <div class="wrap">
+    <p class="eyebrow">Templates</p>
+    <h2>Start from a preset</h2>
+    <p class="sub">One click sets quality, frame rate, audio and countdown for the job at hand.</p>
+    <div class="grid tpl" id="tplGrid"></div>
+  </div>
+</section>
 
-    <section class="options" aria-label="Options">
-      <label class="chk"><input type="checkbox" id="optSystem" checked> System / tab audio</label>
-      <label class="chk"><input type="checkbox" id="optMic"> Microphone</label>
-      <label class="sel">Quality
-        <select id="optQuality">
-          <option value="8000000">High · 8 Mbps</option>
-          <option value="4000000" selected>Balanced · 4 Mbps</option>
-          <option value="1500000">Small file · 1.5 Mbps</option>
-        </select>
-      </label>
-      <label class="sel">FPS
-        <select id="optFps"><option>60</option><option selected>30</option><option>15</option></select>
-      </label>
-    </section>
+<section class="sec alt" id="features">
+  <div class="wrap">
+    <p class="eyebrow">Features</p>
+    <h2>Everything you need, nothing you don’t</h2>
+    <div class="grid feat">
+      <article><span class="ic g">🔒</span><h3>Private by design</h3><p>Recording happens in your browser. Nothing is uploaded, tracked or stored on a server.</p></article>
+      <article><span class="ic b">▣</span><h3>Screen, window or tab</h3><p>Capture exactly what you want, from a single tab to your whole display.</p></article>
+      <article><span class="ic a">♪</span><h3>Mixed audio</h3><p>Record system or tab sound, your microphone, or both blended into one track.</p></article>
+      <article><span class="ic g">❚❚</span><h3>Pause and resume</h3><p>Skip the boring parts. The timer and file stay in sync.</p></article>
+      <article><span class="ic b">⌨</span><h3>Keyboard shortcuts</h3><p>Start, stop and pause without leaving your game or slide deck.</p></article>
+      <article><span class="ic a">⬇</span><h3>Instant download</h3><p>Save as WebM or MP4 (browser dependent) the moment you stop.</p></article>
+    </div>
+  </div>
+</section>
 
-    <p class="keys"><kbd>Alt</kbd>+<kbd>R</kbd> start / stop &nbsp; <kbd>Alt</kbd>+<kbd>P</kbd> pause / resume</p>
-    <p class="msg" id="msg" role="status"></p>
-  </main>
+<section class="sec" id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Three steps. Under ten seconds.</h2>
+    <ol class="grid steps">
+      <li><b>1</b><h3>Pick a template</h3><p>Choose a preset or tune quality, FPS and audio yourself.</p></li>
+      <li><b>2</b><h3>Choose what to share</h3><p>Your browser asks which screen, window or tab to record.</p></li>
+      <li><b>3</b><h3>Stop and download</h3><p>Preview the clip, then save it to your device.</p></li>
+    </ol>
+  </div>
+</section>
 
-  <script src="js/utils.js"></script>
-  <script src="js/recorder.js"></script>
-  <script src="js/app.js"></script>
+<section class="sec alt" id="faq">
+  <div class="wrap narrow">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions, answered</h2>
+    <details><summary>Where is my recording stored?</summary><p>Only in your browser’s memory until you download it. Nothing is sent to Muxbite or anyone else. Download before closing the tab, or it is gone.</p></details>
+    <details><summary>Which browsers work?</summary><p>Desktop Chrome, Edge, Firefox and Safari. Phones and tablets generally don’t allow web pages to record the screen.</p></details>
+    <details><summary>Why is there no system audio?</summary><p>Tick “Share audio” in the browser picker. Chrome and Edge share tab audio on every OS, and full system audio on Windows only.</p></details>
+    <details><summary>What file format do I get?</summary><p>WebM in most browsers, MP4 where the browser supports it. Both play in VLC, Chrome and most editors.</p></details>
+    <details><summary>Is there a time limit or watermark?</summary><p>No. The practical limit is your device’s memory, so use the Small preset for very long sessions.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="wm">Muxbite<span>Recorder</span></span>
+    <span class="muted">© <span id="yr">2026</span> Muxbite. Built for creators.</span>
+    <span class="links"><a href="https://muxbite.com">muxbite.com</a><a href="https://github.com/muxbite/recorder">GitHub</a></span>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Quick navigation">
+  <a href="#recorder"><b>●</b>Record</a>
+  <a href="#templates"><b>▦</b>Templates</a>
+  <a href="#features"><b>✦</b>Features</a>
+  <a href="#faq"><b>?</b>FAQ</a>
+</nav>
+
+<script src="js/utils.js"></script>
+<script src="js/templates.js"></script>
+<script src="js/recorder.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
