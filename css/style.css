@@ -14,6 +14,8 @@ body{
 }
 .top,.app{width:100%;max-width:1000px}
 .brand{font-family:var(--font-brand);font-weight:400;font-size:clamp(32px,8vw,64px);letter-spacing:.04em;line-height:1}
+.brandrow{display:flex;align-items:center;gap:clamp(12px,2.5vw,20px)}
+.logo{width:clamp(44px,9vw,72px);height:auto;border-radius:8px;display:block}
 .tag{color:var(--grey);margin-top:8px;font-size:clamp(12px,1.8vw,14px)}
 .app{display:flex;flex-direction:column;gap:16px}
 
