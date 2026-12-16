@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://muxbite.github.io/recorder/sitemap.xml
+Sitemap: https://recorder.muxbite.com/sitemap.xml
